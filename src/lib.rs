@@ -413,9 +413,9 @@ fn execute(lua: &Lua, method: Method, url: &str, opts: Option<Table>) -> Result<
     let context = context()?;
     let options = parse_options(opts)?;
     let builder = apply_options(context.client.request(method, url), options)?;
-    let response = context.runtime.block_on(builder.send())?;
+    let response = context.runtime.block_on(async { builder.send().await })?;
     let meta = ResponseMeta::from_response(&response);
-    let body = context.runtime.block_on(response.bytes())?;
+    let body = context.runtime.block_on(async { response.bytes().await })?;
     meta.to_lua(lua, &body).map_err(Into::into)
 }
 
