@@ -1,6 +1,6 @@
 # lua-reqwest
 
-基于 `reqwest` 和 `mlua` 的 Lua HTTP 客户端模块，支持 JSON、表单、原始字节、multipart，可通过 `post`/`get` 实现文件上传下载。
+基于 `reqwest` 和 `mlua` 的 Lua HTTP 客户端模块，支持 JSON、表单、原始字节、multipart。
 
 ## 通过 LuaRocks 安装
 
